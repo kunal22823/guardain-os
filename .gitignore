@@ -1,0 +1,21 @@
+# Node
+node_modules/
+.expo/
+dist/
+build/
+
+# Env
+.env
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+venv/
+
+# IDE
+.vscode/

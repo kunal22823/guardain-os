@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "AI Environmental Guardian",
+    "slug": "ai-environmental-guardian",
+    "version": "1.0.0",
+
+    "android": {
+      "package": "com.anonymous.aeguardian"
+    },
+
+    "plugins": ["expo-asset"],
+
+    "newArchEnabled": false
+  }
+}
