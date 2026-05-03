@@ -80,6 +80,9 @@ python app.py
 cd frontend
 npm install
 
+# For Expo (Recommended):
+npx expo start -c
+
 # For Android:
 npx react-native run-android
 
