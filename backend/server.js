@@ -29,7 +29,7 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(err => console.error('❌ MongoDB error:', err));
 
 // Background AQI fetch every 30 minutes
-cron.schedule('*/30 * * * *', async () => {
+cron.schedule('*/10 * * * *', async () => {
   try {
     console.log('🔄 Background AQI fetch running...');
     const users = await User.find({

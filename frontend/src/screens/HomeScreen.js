@@ -53,8 +53,10 @@ const HomeScreen = ({ navigation }) => {
       const data = await aqiService.fetchCurrentAqi(loc.lat, loc.lon);
       setAqiData(data);
 
+      console.log(data);
       // Fetch AI prediction
       const history = await aqiService.fetchHistory();
+      console.log(history);
       const historyValues = history.slice(0, 24).map(h => h.aqi).reverse();
       const u = await authService.getUser();
 
@@ -129,7 +131,7 @@ const HomeScreen = ({ navigation }) => {
         <View>
           <Text style={styles.greeting}>Hello, {user?.name?.split(' ')[0] || 'User'} 👋</Text>
           <Text style={styles.location}>
-            📍 {aqiData?.weather?.city || user?.location?.city || 'Mumbai, Maharashtra'}
+            📍 {aqiData?.station || user?.location?.city || 'Mumbai, Maharashtra'}
           </Text>
         </View>
         <TouchableOpacity onPress={handleLogout} style={styles.logoutBtn}>
@@ -168,7 +170,7 @@ const HomeScreen = ({ navigation }) => {
             <Text style={styles.weatherValue}>{weather.windSpeed ?? '--'} m/s</Text>
           </View>
         </View>
-        <Text style={styles.lastUpdated}>Last updated: {formatTime(aqiData?.time)}</Text>
+        {/* <Text style={styles.lastUpdated}>Last updated: {formatTime(aqiData?.time)}</Text> */}
       </View>
 
       {/* ── Alert Banner ── */}
@@ -347,7 +349,7 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     marginTop: 6,
   },
-  aqiBadgeText: { color: '#fff', fontSize: 11, fontWeight: '700' },
+  aqiBadgeText: { color: '#000000', fontSize: 11, fontWeight: '700' },
   weatherRow: {
     flexDirection: 'row',
     marginTop: 20,
